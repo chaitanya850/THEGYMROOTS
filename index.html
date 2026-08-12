@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1998,4 +1999,1995 @@
     }
   </script>
 </body>
+=======
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GYM ROOTS — Build Your Roots</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0a0a0a;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    :root {
+      --primary: #799e35;
+      --glass-bg: rgba(255,255,255,0.05);
+      --glass-border: rgba(255,255,255,0.1);
+      --shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #111; }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+    #loading {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 1.5s ease;
+    }
+    #loading .logo-big {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      text-transform: uppercase;
+      letter-spacing: 8px;
+      background: linear-gradient(135deg, #fff, var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .loader-bar {
+      margin-top: 2rem;
+      width: 200px;
+      height: 3px;
+      background: #222;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .loader-bar::after {
+      content: '';
+      display: block;
+      width: 40%;
+      height: 100%;
+      background: var(--primary);
+      border-radius: 4px;
+      animation: load 2s ease infinite;
+    }
+    @keyframes load {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+    }
+
+    /* Floating Gym Equipment */
+    .floating-equipment {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .float-item {
+      position: absolute;
+      opacity: 0.18;
+      animation: floatItem 9s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px rgba(121,158,53,0.2));
+      will-change: transform;
+    }
+    .float-item svg {
+      display: block;
+      width: 80px;
+      height: 80px;
+    }
+    @keyframes floatItem {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-40px) rotate(8deg); }
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      z-index: 100;
+      background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, transparent 100%);
+    }
+
+    /* Brand Logo + Text */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .logo-img {
+      height: 50px;
+      width: auto;
+      max-width: 55px;
+      object-fit: contain;
+      display: block;
+      border-radius: 14px;
+    }
+    .logo-fallback {
+      display: none;
+      width: 50px;
+      height: 50px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+    }
+    .logo-fallback svg {
+      width: 30px;
+      height: 30px;
+    }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .logo-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #fff, var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+    .logo-tag {
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      opacity: 0.7;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    .nav-links .btn-login {
+      padding: 0.5rem 1.2rem;
+      border: 1px solid var(--primary);
+      border-radius: 50px;
+      color: var(--primary);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .nav-links .btn-login:hover {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(121,158,53,0.3);
+    }
+
+    #hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    #hero .tagline {
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 0.5rem;
+    }
+    #hero .hero-sub {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      opacity: 0.5;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    #hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      text-transform: uppercase;
+      line-height: 1;
+      background: linear-gradient(135deg, #fff 30%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 80px rgba(121,158,53,0.1);
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      padding: 0.8rem 2rem;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: 0.3s;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 0.9rem;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #5c7c28;
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(121,158,53,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: #fff;
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 4rem;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    section {
+      padding: 5rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      text-align: center;
+      background: linear-gradient(135deg, #fff 40%, var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .section-subtitle {
+      text-align: center;
+      opacity: 0.6;
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: 0.4s ease;
+      cursor: default;
+      text-align: center;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 60px rgba(121,158,53,0.2);
+    }
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    .card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+    .card .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 1rem 0;
+    }
+    .card ul {
+      list-style: none;
+      margin: 1.5rem 0;
+      text-align: left;
+    }
+    .card ul li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .card-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 0.35rem 0.8rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+    .card-badge.best {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    /* Coach Cards */
+    .coach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .coach-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: 0.4s ease;
+    }
+    .coach-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 60px rgba(121,158,53,0.2);
+    }
+    .coach-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      margin-bottom: 1rem;
+    }
+    .coach-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+    }
+    .coach-card .specialty {
+      color: var(--primary);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0.5rem 0;
+    }
+    .coach-card p {
+      opacity: 0.7;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* Gold Medalist Slideshow – Single Person */
+    .medalist-slider {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto 3rem;
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .medalist-slide {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      transition: opacity 0.6s ease;
+    }
+    .medalist-slide.active {
+      display: block;
+    }
+    /* Image frame adapts to the image's natural aspect ratio */
+    .medalist-slide img {
+      width: auto;
+      max-width: 100%;
+      max-height: 350px;
+      height: auto;
+      border-radius: 15px;
+      border: 4px solid var(--primary);
+      margin-bottom: 1rem;
+    }
+    .medalist-slide h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+    }
+    .medalist-slide .medal {
+      color: #FFD700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .medalist-slide p {
+      opacity: 0.8;
+      line-height: 1.6;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: 0.3s;
+      line-height: 1;
+      z-index: 10;
+    }
+    .slider-btn:hover {
+      background: var(--primary);
+    }
+    .slider-btn.prev {
+      left: 15px;
+    }
+    .slider-btn.next {
+      right: 15px;
+    }
+    .slider-dots {
+      text-align: center;
+      padding: 1rem 0;
+      position: relative;
+      background: rgba(0,0,0,0.2);
+    }
+    .slider-dots .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin: 0 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .slider-dots .dot.active,
+    .slider-dots .dot:hover {
+      background: var(--primary);
+      transform: scale(1.3);
+    }
+    @media (max-width: 600px) {
+      .medalist-slide img {
+        max-height: 250px;
+      }
+    }
+
+    /* Transformation Gallery */
+    .transformation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .transformation-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: 0.3s;
+      text-align: center;
+    }
+    .transformation-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-8px);
+    }
+    .transformation-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .transformation-card .info {
+      padding: 1rem;
+    }
+    .transformation-card .name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: block;
+    }
+    .transformation-card .result {
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 0.3rem;
+    }
+    .achievements-cta {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .coach-box {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .chat-window {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      height: 350px;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .message {
+      padding: 1rem;
+      border-radius: 15px;
+      max-width: 80%;
+      line-height: 1.5;
+    }
+    .message.coach {
+      background: rgba(121,158,53,0.15);
+      align-self: flex-start;
+      border-left: 3px solid var(--primary);
+    }
+    .message.user {
+      background: rgba(255,255,255,0.1);
+      align-self: flex-end;
+    }
+    .chat-input {
+      display: flex;
+      margin-top: 1rem;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      border-radius: 50px 0 0 50px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      outline: none;
+    }
+    .chat-input button {
+      padding: 1rem 2rem;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 0 50px 50px 0;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .bmi-calc {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .bmi-calc input {
+      padding: 1rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      color: #fff;
+      outline: none;
+    }
+    .bmi-result {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    #booking select,
+    #booking input[type="date"] {
+      padding: 1rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      color: #fff;
+      width: 100%;
+      outline: none;
+    }
+    #booking select option {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal {
+      background: #111;
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .modal h2 {
+      font-family: 'Oswald', sans-serif;
+      margin-bottom: 1.5rem;
+    }
+    .modal input,
+    .modal textarea {
+      width: 100%;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      color: #fff;
+      outline: none;
+    }
+    .modal .switch {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    .modal .switch a {
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 0.85rem;
+      display: none;
+      margin-bottom: 1rem;
+      text-align: left;
+      padding: 0.5rem;
+      background: rgba(255,45,45,0.1);
+      border-radius: 5px;
+    }
+    .error-msg.active {
+      display: block;
+    }
+
+    #dashboard {
+      display: none;
+    }
+    .dash-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .dash-card h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .booking-item {
+      background: rgba(255,255,255,0.05);
+      border-left: 3px solid var(--primary);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 0.8rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      opacity: 0.5;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+      nav .nav-links {
+        display: flex;
+        gap: 0.5rem;
+      }
+      nav .nav-links li:not(:last-child) {
+        display: none;
+      }
+      nav .nav-links li:last-child {
+        display: block;
+      }
+      nav .nav-links .btn-login {
+        display: inline-block;
+        padding: 0.4rem 1rem;
+        font-size: 0.8rem;
+      }
+      .logo-img {
+        height: 38px;
+        max-width: 42px;
+      }
+      .logo-fallback {
+        width: 38px;
+        height: 38px;
+      }
+      .logo-fallback svg {
+        width: 24px;
+        height: 24px;
+      }
+      .logo-name {
+        font-size: 1.05rem;
+        letter-spacing: 1px;
+      }
+      .logo-tag {
+        display: none;
+      }
+      .float-item svg {
+        width: 55px;
+        height: 55px;
+      }
+      .float-item:nth-child(n+4) {
+        display: none;
+      }
+      .float-item {
+        opacity: 0.12 !important;
+      }
+      .stats-bar {
+        gap: 1.5rem;
+      }
+      .stat-number {
+        font-size: 1.8rem;
+      }
+      section {
+        padding: 4rem 1rem;
+      }
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+      .coach-grid {
+        grid-template-columns: 1fr;
+      }
+      .transformation-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING -->
+  <div id="loading">
+    <div class="logo-big">GYM ROOTS</div>
+    <div class="sub">Strength · Discipline · Transformation</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- Loading fail-safe -->
+  <script>
+    (function () {
+      function hideLoading() {
+        var loading = document.getElementById('loading');
+        if (!loading) return;
+        loading.style.transition = 'opacity 0.8s ease';
+        loading.style.opacity = '0';
+        setTimeout(function () {
+          loading.style.display = 'none';
+        }, 800);
+      }
+      setTimeout(hideLoading, 3000);
+      if (document.readyState === 'complete') hideLoading();
+      else window.addEventListener('load', hideLoading);
+    })();
+  </script>
+
+  <!-- 3D CANVAS -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- FLOATING DUMBBELLS & WEIGHTS -->
+  <div class="floating-equipment" aria-hidden="true">
+    <span class="float-item" style="top: 12%; left: 6%; animation-delay: 0s;">
+      <svg viewBox="0 0 64 64" fill="none">
+        <rect x="6" y="27" width="52" height="10" rx="2" fill="#799e35"/>
+        <rect x="2" y="21" width="8" height="22" rx="2" fill="#799e35"/>
+        <rect x="12" y="18" width="8" height="28" rx="2" fill="#fff"/>
+        <rect x="28" y="27" width="8" height="10" rx="1" fill="#111"/>
+        <rect x="44" y="18" width="8" height="28" rx="2" fill="#fff"/>
+        <rect x="54" y="21" width="8" height="22" rx="2" fill="#799e35"/>
+      </svg>
+    </span>
+
+    <span class="float-item" style="top: 28%; right: 8%; animation-delay: 1.2s;">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="22" stroke="#799e35" stroke-width="8" fill="rgba(255,255,255,0.05)"/>
+        <circle cx="32" cy="32" r="10" stroke="#fff" stroke-width="4" fill="none"/>
+        <rect x="30" y="2" width="4" height="15" fill="#799e35"/>
+        <rect x="30" y="47" width="4" height="15" fill="#799e35"/>
+      </svg>
+    </span>
+
+    <span class="float-item" style="bottom: 25%; left: 10%; animation-delay: 2.4s;">
+      <svg viewBox="0 0 64 64" fill="none">
+        <rect x="6" y="27" width="52" height="10" rx="2" fill="#799e35"/>
+        <rect x="2" y="21" width="8" height="22" rx="2" fill="#799e35"/>
+        <rect x="12" y="18" width="8" height="28" rx="2" fill="#fff"/>
+        <rect x="28" y="27" width="8" height="10" rx="1" fill="#111"/>
+        <rect x="44" y="18" width="8" height="28" rx="2" fill="#fff"/>
+        <rect x="54" y="21" width="8" height="22" rx="2" fill="#799e35"/>
+      </svg>
+    </span>
+
+    <span class="float-item" style="bottom: 30%; right: 12%; animation-delay: 0.8s;">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="22" stroke="#799e35" stroke-width="8" fill="rgba(255,255,255,0.05)"/>
+        <circle cx="32" cy="32" r="10" stroke="#fff" stroke-width="4" fill="none"/>
+        <rect x="30" y="2" width="4" height="15" fill="#799e35"/>
+        <rect x="30" y="47" width="4" height="15" fill="#799e35"/>
+      </svg>
+    </span>
+
+    <span class="float-item" style="top: 55%; left: 20%; animation-delay: 3s;">
+      <svg viewBox="0 0 64 64" fill="none">
+        <rect x="6" y="27" width="52" height="10" rx="2" fill="#799e35"/>
+        <rect x="2" y="21" width="8" height="22" rx="2" fill="#799e35"/>
+        <rect x="12" y="18" width="8" height="28" rx="2" fill="#fff"/>
+        <rect x="28" y="27" width="8" height="10" rx="1" fill="#111"/>
+        <rect x="44" y="18" width="8" height="28" rx="2" fill="#fff"/>
+        <rect x="54" y="21" width="8" height="22" rx="2" fill="#799e35"/>
+      </svg>
+    </span>
+
+    <span class="float-item" style="top: 10%; left: 50%; animation-delay: 4s;">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="22" stroke="#799e35" stroke-width="8" fill="rgba(255,255,255,0.05)"/>
+        <circle cx="32" cy="32" r="10" stroke="#fff" stroke-width="4" fill="none"/>
+        <rect x="30" y="2" width="4" height="15" fill="#799e35"/>
+        <rect x="30" y="47" width="4" height="15" fill="#799e35"/>
+      </svg>
+    </span>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <img
+        src="D:/Chaitanya/logo.jpeg"
+        alt="GYM ROOTS Logo"
+        class="logo-img"
+        onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
+      />
+      <div id="logo-fallback" class="logo-fallback" style="display:none;">
+        <svg viewBox="0 0 64 64" fill="none">
+          <rect x="6" y="27" width="52" height="10" rx="2" fill="#799e35"/>
+          <rect x="2" y="21" width="8" height="22" rx="2" fill="#799e35"/>
+          <rect x="12" y="18" width="8" height="28" rx="2" fill="#fff"/>
+          <rect x="28" y="27" width="8" height="10" rx="1" fill="#111"/>
+          <rect x="44" y="18" width="8" height="28" rx="2" fill="#fff"/>
+          <rect x="54" y="21" width="8" height="22" rx="2" fill="#799e35"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">THE GYM ROOTS</span>
+        <span class="logo-tag">Build Your Roots</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#coaches">Coaches</a></li>
+      <li><a href="#membership">Plans</a></li>
+      <li><a href="#coach">AI Coach</a></li>
+      <li><a href="#booking">Book Now</a></li>
+      <li id="nav-auth"><a href="#" class="btn-login" onclick="openAuthModal('login')">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="tagline">Strength. Discipline. Transformation.</p>
+    <p class="hero-sub">Welcome to THE GYM ROOTS</p>
+    <h1>BUILD YOUR<br/>ROOTS</h1>
+    <div class="hero-buttons">
+      <button onclick="joinNow()" class="btn btn-primary">Join Now</button>
+      <button onclick="bookTrial()" class="btn btn-outline">Book Free Trial</button>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Active Members</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">12</div>
+        <div class="stat-label">Expert Trainers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">30+</div>
+        <div class="stat-label">Weekly Classes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Gym Access</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <h2 class="section-title fade-up">Programs</h2>
+    <p class="section-subtitle fade-up">Transform your body, transform your life.</p>
+    <div class="card-grid">
+      <div class="card fade-up"><div class="card-icon">💪</div><h3>Strength</h3><p>Powerlifting, Bodybuilding, Progressive overload for maximum gains.</p></div>
+      <div class="card fade-up"><div class="card-icon">❤️</div><h3>Cardio</h3><p>HIIT, Running, Cycling, Rowing — burn fat and build endurance.</p></div>
+      <div class="card fade-up"><div class="card-icon">🧘</div><h3>Flexibility</h3><p>Yoga, Pilates, Mobility training for a balanced body.</p></div>
+      <div class="card fade-up"><div class="card-icon">⚡</div><h3>CrossFit</h3><p>High-intensity functional movements performed at top speed.</p></div>
+      <div class="card fade-up"><div class="card-icon">🎯</div><h3>Personal Training</h3><p>One-on-one coaching with our certified experts.</p></div>
+      <div class="card fade-up"><div class="card-icon">🎉</div><h3>Zumba & Dance</h3><p>Fun dance fitness that feels like a party.</p></div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <h2 class="section-title fade-up">Champion Spotlight</h2>
+    <p class="section-subtitle fade-up">One of our proudest success stories.</p>
+
+    <!-- Single Champion Slideshow -->
+    <div class="medalist-slider fade-up" id="medalist-slider">
+      <div class="medalist-slide active">
+        <img src="achivements.jpeg" alt="Dinesh winning gold" />
+        <h3>DINESH HANMA</h3>
+        <div class="medal">🥈 Silver Medals</div>
+        <p>Junior National Body Building Competition</p>
+      </div>
+      <div class="medalist-slide">
+        <img src="AhaConvert_dineshone.jpg" alt="dinesh medal ceremony" />
+        <h3>DINESH HANMA</h3>
+        <div class="medal">🥇 10+ Gold medals </div>
+        <p>Participated at District, State, and National levels</p>
+      </div>
+      <div class="medalist-slide">
+        <img src="Dineshtwo.PNG" alt="dinesh training" />
+        <h3>DINESH HANMA</h3>
+        <div class="medal">💪 Training at GYM ROOTS</div>
+        <p>6 years of consistent hard work</p>
+      </div>
+      <div class="medalist-slide">
+        <img src="dineshthree.PNG" alt="dinesh celebrating" />
+        <h3>DINESH HANMA</h3>
+        <div class="medal">🏅 State Champion</div>
+        <p>Proud moment after winning gold</p>
+      </div>
+
+      <button class="slider-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+      <button class="slider-btn next" onclick="moveSlide(1)">&#10095;</button>
+
+      <div class="slider-dots"></div>
+    </div>
+<!-- Single Champion Slideshow -->
+    <div class="medalist-slider fade-up" id="medalist-slider">
+      <div class="medalist-slide active">
+        <img src="akhil.jpeg" alt="Dinesh winning gold" />
+        <h3>AKHIL</h3>
+        <div class="medal">6th place </div>
+        <p>Junior National Body Building Competition</p>
+      </div>
+      
+
+      <button class="slider-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+      <button class="slider-btn next" onclick="moveSlide(1)">&#10095;</button>
+
+      <div class="slider-dots"></div>
+    </div>
+
+    <!-- Other Client Transformations -->
+    <h3 style="text-align:center; margin:3rem 0 1.5rem; font-family:'Oswald', sans-serif;">
+      More Client Transformations
+    </h3>
+
+    <div class="transformation-grid">
+      <div class="transformation-card fade-up">
+        <img src="kesava.jpeg" alt="Anjali transformation" />
+        <div class="info">
+          <span class="name">Kesava</span>
+          <span class="result">-12 kg in 5 months</span>
+        </div>
+      </div>
+      <div class="transformation-card fade-up">
+        <img src="chandra.jpeg" alt="Venkat transformation" />
+        <div class="info">
+          <span class="name">Chandra shekar</span>
+          <span class="result">+8 kg muscle in 6 months</span>
+        </div>
+      </div>
+      <div class="transformation-card fade-up">
+        <img src="https://picsum.photos/seed/trans3/300/220" alt="Divya transformation" />
+        <div class="info">
+          <span class="name">Divya</span>
+          <span class="result">Lost 15% body fat</span>
+        </div>
+      </div>
+      <div class="transformation-card fade-up">
+        <img src="https://picsum.photos/seed/trans4/300/220" alt="Kiran transformation" />
+        <div class="info">
+          <span class="name">Kiran</span>
+          <span class="result">First marathon completed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="achievements-cta fade-up">
+      <a href="#membership" class="btn btn-primary">Start Your Transformation Today</a>
+    </div>
+  </section>
+
+  <!-- COACHES -->
+  <section id="coaches">
+    <h2 class="section-title fade-up">Meet Our Coaches</h2>
+    <p class="section-subtitle fade-up">Learn from the best in the industry.</p>
+    <div class="coach-grid">
+      <div class="coach-card fade-up">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Coach Ravi" />
+        <h3>Ravi Varma</h3>
+        <div class="specialty">Strength & Conditioning</div>
+        <p>10+ years of experience, certified by ACE and K11.</p>
+      </div>
+      <div class="coach-card fade-up">
+        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Coach Arjun" />
+        <h3>Arjun Reddy</h3>
+        <div class="specialty">CrossFit & HIIT</div>
+        <p>CrossFit L2 Trainer, passionate about functional fitness.</p>
+      </div>
+      <div class="coach-card fade-up">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Coach Priya" />
+        <h3>Priya Sharma</h3>
+        <div class="specialty">Yoga & Pilates</div>
+        <p>Yoga Alliance certified, specializing in mobility and recovery.</p>
+      </div>
+      <div class="coach-card fade-up">
+        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Coach Sneha" />
+        <h3>Sneha Kapoor</h3>
+        <div class="specialty">Zumba & Dance</div>
+        <p>Zumba ZIN member, making fitness fun with dance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP -->
+  <section id="membership">
+    <h2 class="section-title fade-up">Membership Plans</h2>
+    <p class="section-subtitle fade-up">Choose your path to greatness.</p>
+    <div class="card-grid">
+      <div class="card fade-up">
+        <h3>Monthly</h3>
+        <p class="price">₹2,499</p>
+        <ul><li>Full Gym Access</li><li>Group Classes</li><li>Locker Room</li><li>1 Free PT Session</li></ul>
+        <button class="btn btn-primary" onclick="openPayment('Monthly',2499)">Join Monthly</button>
+      </div>
+      <div class="card fade-up" style="border-color:var(--primary);">
+        <span class="card-badge">Most Popular</span>
+        <h3>Quarterly</h3>
+        <p class="price">₹6,999</p>
+        <ul><li>Everything in Monthly</li><li>4 Free PT Sessions</li><li>Nutrition Consultation</li><li>Priority Booking</li></ul>
+        <button class="btn btn-primary" onclick="openPayment('Quarterly',6999)">Join Quarterly</button>
+      </div>
+      <div class="card fade-up">
+        <span class="card-badge best">Best Value</span>
+        <h3>Annual</h3>
+        <p class="price">₹24,999</p>
+        <ul><li>Everything in Quarterly</li><li>12 Free PT Sessions</li><li>Supplement Discount</li><li>Free Gym Merch</li></ul>
+        <button class="btn btn-primary" onclick="openPayment('Annual',24999)">Join Annual</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI COACH -->
+  <section id="coach">
+    <h2 class="section-title fade-up">AI Coach</h2>
+    <p class="section-subtitle fade-up">Your personal trainer, available 24/7.</p>
+    <div class="coach-box fade-up">
+      <div class="chat-window" id="chat-window">
+        <div class="message coach">🔥 Welcome to GYM ROOTS! Ask me about workouts, nutrition, booking, or pricing.</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chat-input" placeholder="Ask me anything..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking">
+    <h2 class="section-title fade-up">Book a Class</h2>
+    <p class="section-subtitle fade-up">Reserve your spot in our premium classes.</p>
+    <div style="max-width:500px;margin:0 auto;display:flex;flex-direction:column;gap:1rem;" class="fade-up">
+      <select id="class-select">
+        <option value="Free Trial Session">Free Trial Session</option>
+        <option value="HIIT (8 AM)">HIIT — 8:00 AM</option>
+        <option value="Strength (10 AM)">Strength — 10:00 AM</option>
+        <option value="CrossFit (4 PM)">CrossFit — 4:00 PM</option>
+        <option value="Cardio (8 AM)">Cardio — 8:00 AM</option>
+      </select>
+      <input type="date" id="booking-date" />
+      <div class="error-msg" id="booking-error"></div>
+      <button class="btn btn-primary" onclick="bookClass()" id="book-btn">Confirm Booking</button>
+      <p style="text-align:center; opacity:0.6; font-size:0.9rem;">* You must be logged in to book a class.</p>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard">
+    <h2 class="section-title">My Dashboard</h2>
+    <div style="max-width:800px;margin:0 auto;" id="dashboard-content"></div>
+  </section>
+
+  <!-- BMI -->
+  <section>
+    <h2 class="section-title fade-up">BMI Calculator</h2>
+    <p class="section-subtitle fade-up">Know your body better.</p>
+    <div class="bmi-calc fade-up">
+      <input type="number" id="weight" placeholder="Weight (kg)" />
+      <input type="number" id="height" placeholder="Height (cm)" />
+      <button class="btn btn-primary" onclick="calculateBMI()">Calculate BMI</button>
+      <div class="bmi-result" id="bmi-result">Your BMI: --</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title fade-up">Contact Us</h2>
+    <p class="section-subtitle fade-up">Let's connect.</p>
+    <div style="text-align:center;line-height:2;" class="fade-up">
+      <p>📍 Siddhartha St, near Vishal Mart, Andhra Prabha Colony, PNT Colony, Vijayawada, Andhra Pradesh 520015</p>
+      <p>📞 +91 9381528602</p>
+      <p>📧 ravi.varma19998@gmail.com</p>
+      <p>🕐 Mon–Sat: 5 AM – 10 AM and 4:30 PM - 9 PM</p>
+      <p>Sun: 5 AM – 10 AM</p>
+    </div>
+  </section>
+
+  <footer>&copy; 2024 GYM ROOTS. Forged with 💪</footer>
+
+  <!-- PAYMENT MODAL -->
+  <div class="modal-overlay" id="payment-modal">
+    <div class="modal">
+      <div id="qr-step">
+        <h2 id="modal-plan-name">Monthly</h2>
+        <p style="opacity:0.7; margin-bottom:1rem;">Scan this QR with any UPI app (GPay, PhonePe, Paytm)</p>
+        <div style="margin:2rem auto;" id="modal-qr-container"></div>
+        <p style="font-size:1.3rem; color:var(--primary); font-weight:700;" id="modal-amount">₹2,499</p>
+        <button class="btn btn-primary" style="width:100%; margin-top:1.5rem;" onclick="showManualForm()">I've Paid</button>
+        <button class="btn btn-outline" style="width:100%; margin-top:0.8rem;" onclick="closeModal()">Close</button>
+      </div>
+
+      <div id="manual-step" style="display:none;">
+        <h2>Verify Payment</h2>
+        <p style="opacity:0.7;">Please enter your transaction details below. We will verify and activate your membership within a few hours.</p>
+        <div class="error-msg" id="payment-error"></div>
+        <input type="text" id="txn-id" placeholder="UPI Transaction ID / UPI Reference No." />
+        <input type="date" id="txn-date" />
+        <textarea id="txn-note" placeholder="Any note (optional)" style="min-height:80px;"></textarea>
+        <button class="btn btn-primary" style="width:100%;" id="pay-submit-btn" onclick="submitManualPayment()">Submit for Verification</button>
+        <button class="btn btn-outline" style="width:100%; margin-top:0.8rem;" onclick="showQRStep()">Back to QR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal">
+      <h2 id="auth-title">Login</h2>
+      <div class="error-msg" id="auth-error"></div>
+      <input type="email" id="auth-email" placeholder="Email" />
+      <input type="password" id="auth-password" placeholder="Password" />
+      <input type="text" id="auth-name" placeholder="Name (only for signup)" style="display:none;" />
+      <button class="btn btn-primary" style="width:100%;" id="auth-btn" onclick="handleAuth()">Login</button>
+      <div class="switch" id="auth-switch">Don't have an account? <a onclick="toggleAuthMode()">Sign up</a></div>
+      <div class="switch"><a onclick="closeAuthModal()">Close</a></div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- FIREBASE SCRIPTS (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    // ===== FIREBASE CONFIG =====
+    const firebaseConfig = {
+      apiKey: "AIzaSyCqyVDqbVAr2o-34XVCjX-9W2EgpEwv4Uc",
+      authDomain: "gym-roots.firebaseapp.com",
+      projectId: "gym-roots",
+      storageBucket: "gym-roots.firebasestorage.app",
+      messagingSenderId: "290231062760",
+      appId: "1:290231062760:web:0bd75edc40294ea0c3f95d",
+      measurementId: "G-RBZEYTN12B"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    // ===== UPI CONFIG =====
+    const UPI_ID = 'yourupi@upi'; // 🔴 REPLACE with your actual UPI ID
+    const PAYEE_NAME = 'GYM ROOTS';
+    const NOTE = 'Membership Payment';
+
+    // ===== FLAGS FOR REDIRECTIONS =====
+    let pendingTrial = false;
+    let pendingJoin = false;
+
+    // ===== HELPER FUNCTIONS =====
+    function showError(elementId, message) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.textContent = message;
+        el.classList.add('active');
+      }
+    }
+
+    function clearError(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.textContent = '';
+        el.classList.remove('active');
+      }
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function setBtnLoading(btnId, loading, normalText) {
+      const btn = document.getElementById(btnId);
+      if (btn) {
+        if (loading) {
+          btn.disabled = true;
+          btn.textContent = 'Please wait...';
+        } else {
+          btn.disabled = false;
+          btn.textContent = normalText;
+        }
+      }
+    }
+
+    // ===== LOADING =====
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loading').style.opacity = '0';
+        setTimeout(() => document.getElementById('loading').style.display = 'none', 1500);
+      }, 1500);
+    });
+
+    // ===== THREE.JS BACKGROUND =====
+    (function () {
+      try {
+        const canvas = document.getElementById('bg-canvas');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0a0a0a, 0.0012);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 0.8, 5.8);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        // Lighting
+        const ambient = new THREE.AmbientLight(0x404040, 1.2);
+        scene.add(ambient);
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 2);
+        keyLight.position.set(4, 6, 6);
+        keyLight.castShadow = true;
+        scene.add(keyLight);
+
+        const greenLight = new THREE.PointLight(0x799e35, 2, 20);
+        greenLight.position.set(-4, 2, 3);
+        scene.add(greenLight);
+
+        const backLight = new THREE.PointLight(0x88ccff, 1, 25);
+        backLight.position.set(2, -3, -5);
+        scene.add(backLight);
+
+        // Barbell Group
+        const barbell = new THREE.Group();
+
+        const steelMat = new THREE.MeshStandardMaterial({ color: 0xdddddd, roughness: 0.2, metalness: 0.95 });
+        const darkMat = new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.3, metalness: 0.8 });
+        const greenMat = new THREE.MeshStandardMaterial({
+          color: 0x799e35,
+          roughness: 0.25,
+          metalness: 0.75,
+          emissive: 0x0a1a00,
+          emissiveIntensity: 0.2
+        });
+        const blackMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.6, metalness: 0.5 });
+
+        // Bar
+        const bar = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.07, 0.07, 4.6, 32),
+          steelMat
+        );
+        bar.rotation.z = Math.PI / 2;
+        barbell.add(bar);
+
+        function addCollar(x, r = 0.22, h = 0.3) {
+          const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 32), darkMat);
+          m.rotation.z = Math.PI / 2;
+          m.position.x = x;
+          barbell.add(m);
+        }
+
+        function addPlate(x, radius, height, material) {
+          const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 48), material);
+          m.rotation.z = Math.PI / 2;
+          m.position.x = x;
+          m.castShadow = true;
+          barbell.add(m);
+        }
+
+        // Left side
+        addCollar(-1.4, 0.18, 0.35);
+        addPlate(-1.9, 1.15, 0.35, greenMat);
+        addPlate(-2.3, 0.95, 0.3, blackMat);
+        addPlate(-2.65, 0.75, 0.3, greenMat);
+
+        // Right side
+        addCollar(1.4, 0.18, 0.35);
+        addPlate(1.9, 1.15, 0.35, greenMat);
+        addPlate(2.3, 0.95, 0.3, blackMat);
+        addPlate(2.65, 0.75, 0.3, greenMat);
+
+        // End caps
+        const capGeo = new THREE.SphereGeometry(0.18, 16, 16);
+        const capL = new THREE.Mesh(capGeo, steelMat);
+        capL.position.x = -3.0;
+        barbell.add(capL);
+        const capR = new THREE.Mesh(capGeo, steelMat);
+        capR.position.x = 3.0;
+        barbell.add(capR);
+
+        barbell.position.y = 0;
+        scene.add(barbell);
+
+        // Energy rings
+        const ring1 = new THREE.Mesh(
+          new THREE.TorusGeometry(2.2, 0.015, 16, 100),
+          new THREE.MeshBasicMaterial({ color: 0x799e35, transparent: true, opacity: 0.25, depthWrite: false })
+        );
+        ring1.rotation.x = Math.PI / 2;
+        ring1.rotation.z = Math.PI / 3;
+        scene.add(ring1);
+
+        const ring2 = new THREE.Mesh(
+          new THREE.TorusGeometry(2.8, 0.008, 16, 100),
+          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, depthWrite: false })
+        );
+        ring2.rotation.x = Math.PI / 2;
+        ring2.rotation.z = -Math.PI / 4;
+        scene.add(ring2);
+
+        // Particles
+        const particleCount = 1500;
+        const pGeo = new THREE.BufferGeometry();
+        const pPos = new Float32Array(particleCount * 3);
+        const pCol = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount; i++) {
+          const i3 = i * 3;
+          pPos[i3] = (Math.random() - 0.5) * 30;
+          pPos[i3 + 1] = (Math.random() - 0.5) * 20;
+          pPos[i3 + 2] = (Math.random() - 0.5) * 30 - 8;
+
+          const c = Math.random();
+          pCol[i3] = c < 0.6 ? 0.47 : 0.1;
+          pCol[i3 + 1] = c < 0.6 ? 0.62 : 0.2;
+          pCol[i3 + 2] = c < 0.6 ? 0.21 : 0.1;
+        }
+
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+
+        const particles = new THREE.Points(
+          pGeo,
+          new THREE.PointsMaterial({
+            size: 0.04,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.8,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })
+        );
+        scene.add(particles);
+
+        // Grid
+        const grid = new THREE.GridHelper(30, 30, 0x799e35, 0x2a3a1a);
+        grid.position.y = -3.5;
+        if (Array.isArray(grid.material)) {
+          grid.material.forEach(m => { m.transparent = true; m.opacity = 0.25; });
+        } else {
+          grid.material.transparent = true;
+          grid.material.opacity = 0.25;
+        }
+        scene.add(grid);
+
+        // Mouse / touch interaction
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+        document.addEventListener('touchmove', (e) => {
+          if (e.touches.length > 0) {
+            mouseX = (e.touches[0].clientX / window.innerWidth - 0.5) * 2;
+            mouseY = (e.touches[0].clientY / window.innerHeight - 0.5) * 2;
+          }
+        });
+
+        let time = 0;
+
+        function animate() {
+          requestAnimationFrame(animate);
+          time += 0.01;
+
+          // Barbell float & rotate
+          barbell.rotation.y += 0.004;
+          barbell.rotation.x = Math.sin(time * 0.5) * 0.12;
+          barbell.rotation.z = Math.sin(time * 0.3) * 0.05;
+          barbell.position.y = Math.sin(time * 0.7) * 0.15;
+
+          // Mouse parallax
+          barbell.position.x += (mouseX * 0.8 - barbell.position.x) * 0.03;
+          barbell.position.y += (mouseY * 0.4 + Math.sin(time * 0.7) * 0.15 - barbell.position.y) * 0.03;
+
+          // Rings
+          ring1.rotation.y += 0.006;
+          ring2.rotation.y -= 0.004;
+          ring1.rotation.x = Math.PI / 2 + Math.sin(time * 0.4) * 0.2;
+          ring2.rotation.x = Math.PI / 2 + Math.cos(time * 0.3) * 0.2;
+
+          // Particle drift
+          const attr = particles.geometry.attributes.position;
+          const arr = attr.array;
+          for (let i = 1; i < arr.length; i += 3) {
+            arr[i] += 0.002;
+            if (arr[i] > 10) arr[i] = -10;
+          }
+          attr.needsUpdate = true;
+          particles.rotation.y += 0.0003;
+
+          // Camera subtle movement
+          camera.position.x = Math.sin(time * 0.15) * 0.4;
+          camera.position.y = 0.8 + Math.cos(time * 0.2) * 0.2;
+          camera.lookAt(0, Math.sin(time * 0.4) * 0.2, 0);
+
+          renderer.render(scene, camera);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+      } catch (err) {
+        console.error('3D background failed:', err);
+        const c = document.getElementById('bg-canvas');
+        if (c) c.style.display = 'none';
+        document.body.style.background = 'radial-gradient(circle at center, #0a0a0a, #1a2a0a)';
+      }
+    })();
+
+    // ===== SCROLL ANIMATION =====
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ===== GOLD MEDALIST SLIDESHOW =====
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.medalist-slide');
+    const dotsContainer = document.querySelector('.slider-dots');
+    let slideInterval = setInterval(() => moveSlide(1), 4000);
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement('span');
+      dot.classList.add('dot');
+      if (index === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        goToSlide(index);
+        resetInterval();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.slider-dots .dot');
+
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }
+
+    function moveSlide(step) {
+      goToSlide(currentSlide + step);
+      resetInterval();
+    }
+
+    function resetInterval() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(() => moveSlide(1), 4000);
+    }
+
+    const slider = document.getElementById('medalist-slider');
+    slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+    slider.addEventListener('mouseleave', resetInterval);
+
+    // ===== AI COACH =====
+    function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const win = document.getElementById('chat-window');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message user';
+      userMsg.textContent = text;
+      win.appendChild(userMsg);
+      input.value = '';
+
+      setTimeout(() => {
+        const coachMsg = document.createElement('div');
+        coachMsg.className = 'message coach';
+        const lower = text.toLowerCase();
+        if (lower.includes('workout') || lower.includes('chest') || lower.includes('arm') || lower.includes('leg') || lower.includes('back'))
+          coachMsg.textContent = 'Great focus! 💪 Start with compound exercises (squats, bench, rows). I can guide you through proper form!';
+        else if (lower.includes('diet') || lower.includes('food') || lower.includes('nutrition') || lower.includes('bmi'))
+          coachMsg.textContent = 'Nutrition is fuel! 🥦 Eat clean, hit your protein goals. Try our BMI calculator below!';
+        else if (lower.includes('book') || lower.includes('class') || lower.includes('schedule'))
+          coachMsg.textContent = 'Check out the booking section below! We have yoga, HIIT, strength, and more. 💥';
+        else if (lower.includes('price') || lower.includes('fee') || lower.includes('cost') || lower.includes('membership'))
+          coachMsg.textContent = 'Our plans start at ₹2,499/month. Check the Plans section for full details! 💵';
+        else if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey'))
+          coachMsg.textContent = '🔥 Hey warrior! Ready to crush your goals today? What can I help you with?';
+        else
+          coachMsg.textContent = 'Great question! Let me find the best answer. Meanwhile, explore our programs! 🏋️';
+        win.appendChild(coachMsg);
+        win.scrollTop = win.scrollHeight;
+      }, 500);
+    }
+
+    document.getElementById('chat-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    // ===== BMI =====
+    function calculateBMI() {
+      const weight = parseFloat(document.getElementById('weight').value);
+      const height = parseFloat(document.getElementById('height').value) / 100;
+      if (!weight || !height || weight <= 0 || height <= 0) {
+        document.getElementById('bmi-result').textContent = 'Please enter valid values.';
+        return;
+      }
+      const bmi = (weight / (height * height)).toFixed(1);
+      let category = '';
+      if (bmi < 18.5) category = 'Underweight';
+      else if (bmi < 24.9) category = 'Normal';
+      else if (bmi < 29.9) category = 'Overweight';
+      else category = 'Obese';
+      document.getElementById('bmi-result').textContent = `Your BMI: ${bmi} (${category})`;
+    }
+
+    // ===== JOIN NOW =====
+    function joinNow() {
+      const user = auth.currentUser;
+      if (!user) {
+        pendingJoin = true;
+        openAuthModal('signup');
+      } else {
+        document.getElementById('membership').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ===== BOOK FREE TRIAL =====
+    function bookTrial() {
+      const user = auth.currentUser;
+      if (!user) {
+        pendingTrial = true;
+        openAuthModal('signup');
+      } else {
+        document.getElementById('class-select').value = 'Free Trial Session';
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ===== PAYMENT QR + MANUAL VERIFICATION =====
+    function buildUPIURL(amount) {
+      return `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amount}&tn=${encodeURIComponent(NOTE)}&cu=INR`;
+    }
+
+    let selectedAmount = 2499;
+    let selectedPlan = 'Monthly';
+
+    function openPayment(planName, amount) {
+      selectedPlan = planName;
+      selectedAmount = amount;
+      document.getElementById('modal-plan-name').textContent = planName;
+      document.getElementById('modal-amount').textContent = `₹${amount.toLocaleString()}`;
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(buildUPIURL(amount))}`;
+      document.getElementById('modal-qr-container').innerHTML = `<img src="${qrUrl}" alt="QR Code" style="width:200px;height:200px;border-radius:10px;background:#fff;padding:10px;" />`;
+      showQRStep();
+      clearError('payment-error');
+      document.getElementById('payment-modal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('payment-modal').classList.remove('active');
+      clearError('payment-error');
+    }
+
+    function showQRStep() {
+      document.getElementById('qr-step').style.display = 'block';
+      document.getElementById('manual-step').style.display = 'none';
+    }
+
+    function showManualForm() {
+      document.getElementById('qr-step').style.display = 'none';
+      document.getElementById('manual-step').style.display = 'block';
+      clearError('payment-error');
+    }
+
+    async function submitManualPayment() {
+      const txnId = document.getElementById('txn-id').value.trim();
+      const txnDate = document.getElementById('txn-date').value;
+
+      clearError('payment-error');
+
+      if (!txnId || !txnDate) {
+        showError('payment-error', 'Please enter both the transaction ID and date.');
+        return;
+      }
+
+      const user = auth.currentUser;
+      if (!user) {
+        showError('payment-error', 'You must be logged in to submit payment details.');
+        return;
+      }
+
+      setBtnLoading('pay-submit-btn', true, '');
+
+      try {
+        await db.collection('payments').add({
+          userId: user.uid,
+          userEmail: user.email,
+          plan: selectedPlan,
+          amount: selectedAmount,
+          transactionId: txnId,
+          paymentDate: txnDate,
+          note: document.getElementById('txn-note').value,
+          status: 'pending',
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        alert('✅ Payment details submitted! We will verify your payment within a few hours.');
+        closeModal();
+        document.getElementById('txn-id').value = '';
+        document.getElementById('txn-date').value = '';
+        document.getElementById('txn-note').value = '';
+      } catch (err) {
+        console.error('Payment submission error:', err);
+        showError('payment-error', `Could not submit payment: ${err.message}`);
+      } finally {
+        setBtnLoading('pay-submit-btn', false, 'Submit for Verification');
+      }
+    }
+
+    // ===== AUTH =====
+    let authMode = 'login';
+
+    function openAuthModal(mode) {
+      authMode = mode || 'login';
+      document.getElementById('auth-title').textContent = mode === 'login' ? 'Login' : 'Sign Up';
+      document.getElementById('auth-name').style.display = mode === 'login' ? 'none' : 'block';
+      document.getElementById('auth-switch').innerHTML = mode === 'login'
+        ? "Don't have an account? <a onclick='toggleAuthMode()'>Sign up</a>"
+        : "Already have an account? <a onclick='toggleAuthMode()'>Login</a>";
+      clearError('auth-error');
+      document.getElementById('auth-modal').classList.add('active');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.remove('active');
+      clearError('auth-error');
+    }
+
+    function toggleAuthMode() {
+      openAuthModal(authMode === 'login' ? 'signup' : 'login');
+    }
+
+    async function handleAuth() {
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const name = document.getElementById('auth-name').value.trim();
+
+      clearError('auth-error');
+
+      if (!email || !password || (authMode === 'signup' && !name)) {
+        showError('auth-error', 'Please fill in all required fields.');
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        showError('auth-error', 'Please enter a valid email address.');
+        return;
+      }
+
+      if (password.length < 6) {
+        showError('auth-error', 'Password must be at least 6 characters long.');
+        return;
+      }
+
+      setBtnLoading('auth-btn', true, '');
+
+      try {
+        if (authMode === 'login') {
+          await auth.signInWithEmailAndPassword(email, password);
+        } else {
+          const cred = await auth.createUserWithEmailAndPassword(email, password);
+          await cred.user.updateProfile({ displayName: name });
+        }
+        closeAuthModal();
+        updateUI();
+
+        if (pendingTrial) {
+          pendingTrial = false;
+          document.getElementById('class-select').value = 'Free Trial Session';
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        } else if (pendingJoin) {
+          pendingJoin = false;
+          document.getElementById('membership').scrollIntoView({ behavior: 'smooth' });
+        }
+      } catch (err) {
+        console.error('Auth error:', err);
+        let errorMessage = 'An unexpected error occurred. Please try again.';
+        switch (err.code) {
+          case 'auth/invalid-email':
+            errorMessage = 'The email address is invalid.';
+            break;
+          case 'auth/user-disabled':
+            errorMessage = 'This account has been disabled.';
+            break;
+          case 'auth/user-not-found':
+            errorMessage = 'No account found with this email. Please check or sign up.';
+            break;
+          case 'auth/wrong-password':
+            errorMessage = 'Incorrect password. Please try again.';
+            break;
+          case 'auth/email-already-in-use':
+            errorMessage = 'An account with this email already exists. Try logging in.';
+            break;
+          case 'auth/weak-password':
+            errorMessage = 'Password is too weak. Please use at least 6 characters.';
+            break;
+          case 'auth/network-request-failed':
+            errorMessage = 'Network error. Please check your internet connection.';
+            break;
+          default:
+            errorMessage = err.message;
+        }
+        showError('auth-error', errorMessage);
+      } finally {
+        setBtnLoading('auth-btn', false, authMode === 'login' ? 'Login' : 'Sign Up');
+      }
+    }
+
+    // ===== AUTH STATE LISTENER =====
+    auth.onAuthStateChanged((user) => {
+      updateUI();
+      if (user) loadDashboard(user);
+    });
+
+    function updateUI() {
+      const user = auth.currentUser;
+      const navAuth = document.getElementById('nav-auth');
+      const dashSection = document.getElementById('dashboard');
+      if (user) {
+        navAuth.innerHTML = `<a href="#" class="btn-login" onclick="logout()">Logout</a>`;
+        dashSection.style.display = 'block';
+      } else {
+        navAuth.innerHTML = `<a href="#" class="btn-login" onclick="openAuthModal('login')">Login</a>`;
+        dashSection.style.display = 'none';
+        document.getElementById('dashboard-content').innerHTML = '';
+      }
+    }
+
+    async function logout() {
+      await auth.signOut();
+      location.reload();
+    }
+
+    // ===== BOOKING (Firestore) =====
+    async function bookClass() {
+      const user = auth.currentUser;
+      const className = document.getElementById('class-select').value;
+      const date = document.getElementById('booking-date').value;
+
+      clearError('booking-error');
+      const btn = document.getElementById('book-btn');
+
+      if (!user) {
+        showError('booking-error', 'Please log in to book a class.');
+        openAuthModal('login');
+        return;
+      }
+
+      if (!date) {
+        showError('booking-error', 'Please select a date.');
+        return;
+      }
+
+      setBtnLoading('book-btn', true, '');
+
+      try {
+        await db.collection('bookings').add({
+          userId: user.uid,
+          userName: user.displayName || 'Unknown',
+          userEmail: user.email,
+          className: className,
+          date: date,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        alert(`✅ ${className} booked for ${date}!`);
+        loadDashboard(user);
+      } catch (err) {
+        console.error('Booking error:', err);
+        showError('booking-error', `Could not create booking: ${err.message}`);
+      } finally {
+        setBtnLoading('book-btn', false, 'Confirm Booking');
+      }
+    }
+
+    // ===== DASHBOARD =====
+    async function loadDashboard(user) {
+      const container = document.getElementById('dashboard-content');
+      try {
+        const snap = await db.collection('bookings')
+          .where('userId', '==', user.uid)
+          .orderBy('createdAt', 'desc')
+          .get();
+        let html = `<div class="dash-card"><h4>Welcome, ${user.displayName || 'Member'}!</h4><p>${user.email}</p></div>`;
+        html += `<h3 style="margin-bottom:1rem;">Your Bookings</h3>`;
+        if (snap.empty) {
+          html += `<p style="opacity:0.6;">No bookings yet.</p>`;
+        } else {
+          snap.forEach(doc => {
+            const b = doc.data();
+            html += `<div class="booking-item"><strong>${b.className}</strong><br/>Date: ${b.date}</div>`;
+          });
+        }
+        container.innerHTML = html;
+      } catch (err) {
+        console.error('Dashboard load error:', err);
+        container.innerHTML = `<p style="color:#ff6b6b;">Could not load dashboard: ${err.message}</p>`;
+      }
+    }
+  </script>
+</body>
+>>>>>>> f8191203bba96671aaa4a5257cc83fb674020c45
 </html>
