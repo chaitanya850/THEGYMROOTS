@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -397,6 +396,34 @@
     .card-badge.best {
       background: #fff;
       color: var(--primary);
+    }
+
+    /* Membership Group Layout */
+    .membership-group {
+      margin-bottom: 4rem;
+    }
+    .membership-group-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      text-align: center;
+      background: linear-gradient(135deg, #fff 40%, var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .membership-group-desc {
+      text-align: center;
+      opacity: 0.7;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+    .membership-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      margin: 3rem auto;
     }
 
     /* Coach Cards */
@@ -1125,25 +1152,19 @@
         <img src="ravi annaGym.jpeg" alt="Coach Ravi" />
         <h3>Ravi Varma</h3>
         <div class="specialty">Strength & Conditioning</div>
-        <p> 12+ years of experience, certified by ACE and K11.</p>
+        <p> 12+ years of experience</p>
       </div>
       <div class="coach-card fade-up">
-        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Coach Arjun" />
-        <h3>Arjun Reddy</h3>
+        <img src="balajiAnna.jpeg" alt="Coach Arjun" />
+        <h3>Balaji</h3>
         <div class="specialty">CrossFit & HIIT</div>
-        <p>CrossFit L2 Trainer, passionate about functional fitness.</p>
+        <p>CrossFit, passionate about functional fitness with 10+ years of experience.</p>
       </div>
       <div class="coach-card fade-up">
-        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Coach Priya" />
-        <h3>Priya Sharma</h3>
+        <img src="siva.jpeg" alt="Coach Priya" />
+        <h3>Siva Prasad</h3>
         <div class="specialty">Yoga & Pilates</div>
-        <p>Yoga Alliance certified, specializing in mobility and recovery.</p>
-      </div>
-      <div class="coach-card fade-up">
-        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Coach Sneha" />
-        <h3>Sneha Kapoor</h3>
-        <div class="specialty">Zumba & Dance</div>
-        <p>Zumba ZIN member, making fitness fun with dance.</p>
+        <p>specializing in mobility and recovery.</p>
       </div>
     </div>
   </section>
@@ -1151,27 +1172,116 @@
   <!-- MEMBERSHIP -->
   <section id="membership">
     <h2 class="section-title fade-up">Membership Plans</h2>
-    <p class="section-subtitle fade-up">Choose your path to greatness.</p>
-    <div class="card-grid">
-      <div class="card fade-up">
-        <h3>Monthly</h3>
-        <p class="price">₹2,499</p>
-        <ul><li>Full Gym Access</li><li>Group Classes</li><li>Locker Room</li><li>1 Free PT Session</li></ul>
-        <button class="btn btn-primary" onclick="openPayment('Monthly',2499)">Join Monthly</button>
+    <p class="section-subtitle fade-up">Choose your training style.</p>
+
+    <!-- GENERAL TRAINING -->
+    <div class="membership-group fade-up">
+      <h3 class="membership-group-title">General Training</h3>
+      <p class="membership-group-desc">Full gym access + group classes</p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Monthly</h3>
+          <p class="price">₹2,000</p>
+          <ul>
+            <li>Full Gym Access</li>
+            <li>1 Free PT Session</li>
+          </ul>
+          <button class="btn btn-primary" onclick="sendWhatsAppPlan('General - Monthly', 2000)">Join Monthly</button>
+        </div>
+
+        <div class="card" style="border-color:var(--primary);">
+          <span class="card-badge">Most Popular</span>
+          <h3>Quarterly</h3>
+          <p class="price">₹5,500</p>
+          <ul>
+            <li>Everything in Monthly</li>
+            <li>4 Free PT Sessions</li>
+            <li>Nutrition Consultation</li>
+            <li>Priority Booking</li>
+          </ul>
+          <button class="btn btn-primary" onclick="sendWhatsAppPlan('General - Quarterly', 5500)">Join Quarterly</button>
+        </div>
+
+        <div class="card">
+          <span class="card-badge best">Best Value</span>
+          <h3>Half-year</h3>
+          <p class="price">₹8,500</p>
+          <ul>
+            <li>Everything in Quarterly</li>
+            <li>6 Free PT Sessions</li>
+            <li>Supplement Discount</li>
+          </ul>
+          <button class="btn btn-primary" onclick="sendWhatsAppPlan('General - Half-year', 8500)">Join Half-year</button>
+        </div>
+
+        <div class="card">
+          <span class="card-badge best">Best Value</span>
+          <h3>Annual</h3>
+          <p class="price">₹12,000</p>
+          <ul>
+            <li>Everything in Quarterly</li>
+            <li>12 Free PT Sessions</li>
+            <li>Supplement Discount</li>
+          </ul>
+          <button class="btn btn-primary" onclick="sendWhatsAppPlan('General - Annual', 12000)">Join Annual</button>
+        </div>
       </div>
-      <div class="card fade-up" style="border-color:var(--primary);">
-        <span class="card-badge">Most Popular</span>
-        <h3>Quarterly</h3>
-        <p class="price">₹6,999</p>
-        <ul><li>Everything in Monthly</li><li>4 Free PT Sessions</li><li>Nutrition Consultation</li><li>Priority Booking</li></ul>
-        <button class="btn btn-primary" onclick="openPayment('Quarterly',6999)">Join Quarterly</button>
-      </div>
-      <div class="card fade-up">
-        <span class="card-badge best">Best Value</span>
-        <h3>Annual</h3>
-        <p class="price">₹24,999</p>
-        <ul><li>Everything in Quarterly</li><li>12 Free PT Sessions</li><li>Supplement Discount</li><li>Free Gym Merch</li></ul>
-        <button class="btn btn-primary" onclick="openPayment('Annual',24999)">Join Annual</button>
+    </div>
+
+    <div class="membership-divider"></div>
+
+    <!-- PERSONAL TRAINING -->
+    <div class="membership-group fade-up">
+      <h3 class="membership-group-title">Personal Training</h3>
+      <p class="membership-group-desc">1-on-1 coaching with a dedicated trainer</p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Monthly</h3>
+          <p class="price">₹4,500</p>
+          <ul>
+            <li>Full Gym Access</li>
+            <li>Personal Training Sessions</li>
+            <li>Customized Diet Plan</li>
+          </ul>
+          <button class="btn btn-primary" onclick="sendWhatsAppPlan('Personal - Monthly', 4500)">Join Monthly</button>
+        </div>
+
+        <div class="card" style="border-color:var(--primary);">
+          <span class="card-badge">Most Popular</span>
+          <h3>Quarterly</h3>
+          <p class="price">₹10,000</p>
+          <ul>
+            <li>Everything in Monthly</li>
+            <li>Personal Training Sessions</li>
+            <li>Body Composition Analysis</li>
+            <li>Priority Booking</li>
+          </ul>
+          <button class="btn btn-primary" onclick="sendWhatsAppPlan('Personal - Quarterly', 10000)">Join Quarterly</button>
+        </div>
+
+        <div class="card">
+          <span class="card-badge best">Best Value</span>
+          <h3>Half-year</h3>
+          <p class="price">₹20,000</p>
+          <ul>
+            <li>Everything in Quarterly</li>
+            <li>Personal Training Sessions</li>
+            <li>Supplement Discount</li>
+          </ul>
+          <button class="btn btn-primary" onclick="sendWhatsAppPlan('Personal - Half-year', 20000)">Join Half-year</button>
+        </div>
+
+        <div class="card">
+          <span class="card-badge best">Best Value</span>
+          <h3>Annual</h3>
+          <p class="price">₹30,000</p>
+          <ul>
+            <li>Everything in Half-year</li>
+            <li>Personal Training Sessions</li>
+            <li>Supplement Discount</li>
+          </ul>
+          <button class="btn btn-primary" onclick="sendWhatsAppPlan('Personal - Annual', 30000)">Join Annual</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1243,31 +1353,6 @@
 
   <footer>&copy; 2024 GYM ROOTS. Forged with 💪</footer>
 
-  <!-- PAYMENT MODAL -->
-  <div class="modal-overlay" id="payment-modal">
-    <div class="modal">
-      <div id="qr-step">
-        <h2 id="modal-plan-name">Monthly</h2>
-        <p style="opacity:0.7; margin-bottom:1rem;">Scan this QR with any UPI app (GPay, PhonePe, Paytm)</p>
-        <div style="margin:2rem auto;" id="modal-qr-container"></div>
-        <p style="font-size:1.3rem; color:var(--primary); font-weight:700;" id="modal-amount">₹2,499</p>
-        <button class="btn btn-primary" style="width:100%; margin-top:1.5rem;" onclick="showManualForm()">I've Paid</button>
-        <button class="btn btn-outline" style="width:100%; margin-top:0.8rem;" onclick="closeModal()">Close</button>
-      </div>
-
-      <div id="manual-step" style="display:none;">
-        <h2>Verify Payment</h2>
-        <p style="opacity:0.7;">Please enter your transaction details below. We will verify and activate your membership within a few hours.</p>
-        <div class="error-msg" id="payment-error"></div>
-        <input type="text" id="txn-id" placeholder="UPI Transaction ID / UPI Reference No." />
-        <input type="date" id="txn-date" />
-        <textarea id="txn-note" placeholder="Any note (optional)" style="min-height:80px;"></textarea>
-        <button class="btn btn-primary" style="width:100%;" id="pay-submit-btn" onclick="submitManualPayment()">Submit for Verification</button>
-        <button class="btn btn-outline" style="width:100%; margin-top:0.8rem;" onclick="showQRStep()">Back to QR</button>
-      </div>
-    </div>
-  </div>
-
   <!-- AUTH MODAL -->
   <div class="modal-overlay" id="auth-modal">
     <div class="modal">
@@ -1306,11 +1391,6 @@
     const auth = firebase.auth();
     const db = firebase.firestore();
 
-    // ===== UPI CONFIG =====
-    const UPI_ID = 'yourupi@upi'; // 🔴 REPLACE with your actual UPI ID
-    const PAYEE_NAME = 'GYM ROOTS';
-    const NOTE = 'Membership Payment';
-
     // ===== FLAGS FOR REDIRECTIONS =====
     let pendingTrial = false;
     let pendingJoin = false;
@@ -1347,6 +1427,22 @@
           btn.textContent = normalText;
         }
       }
+    }
+
+    // ===== WHATSAPP ENQUIRY (for membership plans) =====
+    function sendWhatsAppPlan(planName, amount) {
+      const phoneNumber = '919381528602';
+      const message = `Hello GYM ROOTS, \nI am interested in the *${planName}* plan for *₹${amount.toLocaleString()}*. \nPlease share more details.`;
+      const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    // ===== WHATSAPP BOOKING NOTIFICATION =====
+    function sendWhatsAppBooking(className, date) {
+      const phoneNumber = '919381528602';
+      const message = `Hello GYM ROOTS,\nI have booked a class:\n*${className}*\nDate: *${date}*\nPlease confirm my booking.`;
+      const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
     }
 
     // ===== LOADING =====
@@ -1656,7 +1752,7 @@
         else if (lower.includes('book') || lower.includes('class') || lower.includes('schedule'))
           coachMsg.textContent = 'Check out the booking section below! We have yoga, HIIT, strength, and more. 💥';
         else if (lower.includes('price') || lower.includes('fee') || lower.includes('cost') || lower.includes('membership'))
-          coachMsg.textContent = 'Our plans start at ₹2,499/month. Check the Plans section for full details! 💵';
+          coachMsg.textContent = 'Our plans start at ₹2,000/month. Check the Plans section for full details! 💵';
         else if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey'))
           coachMsg.textContent = '🔥 Hey warrior! Ready to crush your goals today? What can I help you with?';
         else
@@ -1707,86 +1803,6 @@
       } else {
         document.getElementById('class-select').value = 'Free Trial Session';
         document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-
-    // ===== PAYMENT QR + MANUAL VERIFICATION =====
-    function buildUPIURL(amount) {
-      return `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amount}&tn=${encodeURIComponent(NOTE)}&cu=INR`;
-    }
-
-    let selectedAmount = 2499;
-    let selectedPlan = 'Monthly';
-
-    function openPayment(planName, amount) {
-      selectedPlan = planName;
-      selectedAmount = amount;
-      document.getElementById('modal-plan-name').textContent = planName;
-      document.getElementById('modal-amount').textContent = `₹${amount.toLocaleString()}`;
-      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(buildUPIURL(amount))}`;
-      document.getElementById('modal-qr-container').innerHTML = `<img src="${qrUrl}" alt="QR Code" style="width:200px;height:200px;border-radius:10px;background:#fff;padding:10px;" />`;
-      showQRStep();
-      clearError('payment-error');
-      document.getElementById('payment-modal').classList.add('active');
-    }
-
-    function closeModal() {
-      document.getElementById('payment-modal').classList.remove('active');
-      clearError('payment-error');
-    }
-
-    function showQRStep() {
-      document.getElementById('qr-step').style.display = 'block';
-      document.getElementById('manual-step').style.display = 'none';
-    }
-
-    function showManualForm() {
-      document.getElementById('qr-step').style.display = 'none';
-      document.getElementById('manual-step').style.display = 'block';
-      clearError('payment-error');
-    }
-
-    async function submitManualPayment() {
-      const txnId = document.getElementById('txn-id').value.trim();
-      const txnDate = document.getElementById('txn-date').value;
-
-      clearError('payment-error');
-
-      if (!txnId || !txnDate) {
-        showError('payment-error', 'Please enter both the transaction ID and date.');
-        return;
-      }
-
-      const user = auth.currentUser;
-      if (!user) {
-        showError('payment-error', 'You must be logged in to submit payment details.');
-        return;
-      }
-
-      setBtnLoading('pay-submit-btn', true, '');
-
-      try {
-        await db.collection('payments').add({
-          userId: user.uid,
-          userEmail: user.email,
-          plan: selectedPlan,
-          amount: selectedAmount,
-          transactionId: txnId,
-          paymentDate: txnDate,
-          note: document.getElementById('txn-note').value,
-          status: 'pending',
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        alert('✅ Payment details submitted! We will verify your payment within a few hours.');
-        closeModal();
-        document.getElementById('txn-id').value = '';
-        document.getElementById('txn-date').value = '';
-        document.getElementById('txn-note').value = '';
-      } catch (err) {
-        console.error('Payment submission error:', err);
-        showError('payment-error', `Could not submit payment: ${err.message}`);
-      } finally {
-        setBtnLoading('pay-submit-btn', false, 'Submit for Verification');
       }
     }
 
@@ -1914,7 +1930,7 @@
       location.reload();
     }
 
-    // ===== BOOKING (Firestore) =====
+    // ===== BOOKING (Firestore + WhatsApp) =====
     async function bookClass() {
       const user = auth.currentUser;
       const className = document.getElementById('class-select').value;
@@ -1946,6 +1962,7 @@
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
         alert(`✅ ${className} booked for ${date}!`);
+        sendWhatsAppBooking(className, date); // Sends WhatsApp notification
         loadDashboard(user);
       } catch (err) {
         console.error('Booking error:', err);
